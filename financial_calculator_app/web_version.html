@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Calculator - Web Version</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card scale-in">
+            <h1 class="login-title">Financial Calculator</h1>
+            <p class="login-subtitle">Enter your credentials to continue</p>
+            
+            <div class="calculator-inputs">
+                <input type="text" id="username" class="input-field" placeholder="Username" value="admin">
+                <input type="password" id="password" class="input-field" placeholder="Password" value="123">
+            </div>
+            
+            <button class="btn btn-primary w-full" onclick="login()">LOGIN</button>
+            
+            <div class="text-center mt-3">
+                <small class="text-secondary">Demo: admin / 123</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="flex flex-between">
+                <h1 class="header-title">Financial Calculator</h1>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" onclick="toggleTheme()">
+                        <span class="material-icons">brightness_6</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="logout()">
+                        <span class="material-icons">logout</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Home Screen -->
+        <div id="homeScreen" class="container">
+            <div class="feature-cards">
+                <div class="card feature-card fade-in" onclick="showScreen('emiScreen')">
+                    <div class="feature-icon">
+                        <span class="material-icons">calculate</span>
+                    </div>
+                    <div class="feature-title">EMI Calculator</div>
+                </div>
+
+                <div class="card feature-card fade-in" onclick="showScreen('rdScreen')">
+                    <div class="feature-icon">
+                        <span class="material-icons">savings</span>
+                    </div>
+                    <div class="feature-title">RD Calculator</div>
+                </div>
+
+                <div class="card feature-card fade-in" onclick="showScreen('fdScreen')">
+                    <div class="feature-icon">
+                        <span class="material-icons">account_balance</span>
+                    </div>
+                    <div class="feature-title">FD Calculator</div>
+                </div>
+
+                <div class="card feature-card fade-in" onclick="showScreen('loanScreen')">
+                    <div class="feature-icon">
+                        <span class="material-icons">attach_money</span>
+                    </div>
+                    <div class="feature-title">Loan Calculator</div>
+                </div>
+
+                <div class="card feature-card fade-in" onclick="showScreen('gstScreen')">
+                    <div class="feature-icon">
+                        <span class="material-icons">percent</span>
+                    </div>
+                    <div class="feature-title">GST Calculator</div>
+                </div>
+
+                <div class="card feature-card fade-in" onclick="showScreen('currencyScreen')">
+                    <div class="feature-icon">
+                        <span class="material-icons">currency_exchange</span>
+                    </div>
+                    <div class="feature-title">Currency Converter</div>
+                </div>
+
+                <div class="card feature-card fade-in" onclick="showScreen('atmScreen')">
+                    <div class="feature-icon">
+                        <span class="material-icons">place</span>
+                    </div>
+                    <div class="feature-title">ATM Finder</div>
+                </div>
+
+                <div class="card feature-card fade-in" onclick="showScreen('creditScreen')">
+                    <div class="feature-icon">
+                        <span class="material-icons">trending_up</span>
+                    </div>
+                    <div class="feature-title">Credit Score</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EMI Calculator Screen -->
+        <div id="emiScreen" class="container" style="display: none;">
+            <button class="btn btn-secondary mb-3" onclick="showScreen('homeScreen')">
+                <span class="material-icons">arrow_back</span> Back
+            </button>
+            
+            <div class="card calculator-container">
+                <h2 class="text-center mb-3">EMI Calculator</h2>
+                
+                <div class="calculator-inputs">
+                    <input type="number" id="emiPrincipal" class="input-field" placeholder="Principal Amount (₹)">
+                    <input type="number" id="emiRate" class="input-field" placeholder="Interest Rate (%)">
+                    <input type="number" id="emiTenure" class="input-field" placeholder="Tenure (months)">
+                </div>
+                
+                <button class="btn btn-primary w-full" onclick="calculateEMI()">Calculate EMI</button>
+                
+                <div id="emiResult" class="calculator-result" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- GST Calculator Screen -->
+        <div id="gstScreen" class="container" style="display: none;">
+            <button class="btn btn-secondary mb-3" onclick="showScreen('homeScreen')">
+                <span class="material-icons">arrow_back</span> Back
+            </button>
+            
+            <div class="card calculator-container">
+                <h2 class="text-center mb-3">GST Calculator</h2>
+                
+                <div class="calculator-inputs">
+                    <input type="number" id="gstAmount" class="input-field" placeholder="Amount (₹)">
+                    <input type="number" id="gstRate" class="input-field" placeholder="GST Rate (%)">
+                </div>
+                
+                <div class="gst-buttons">
+                    <button class="btn btn-success" onclick="addGST()">Add GST</button>
+                    <button class="btn btn-warning" onclick="removeGST()">Remove GST</button>
+                </div>
+                
+                <div id="gstResult" class="calculator-result" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Currency Converter Screen -->
+        <div id="currencyScreen" class="container" style="display: none;">
+            <button class="btn btn-secondary mb-3" onclick="showScreen('homeScreen')">
+                <span class="material-icons">arrow_back</span> Back
+            </button>
+            
+            <div class="card calculator-container">
+                <h2 class="text-center mb-3">Currency Converter</h2>
+                
+                <div class="calculator-inputs">
+                    <input type="number" id="currAmount" class="input-field" placeholder="Amount">
+                    <div class="currency-row">
+                        <select id="currFrom" class="currency-select">
+                            <option value="USD">USD</option>
+                            <option value="INR">INR</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                        </select>
+                        <span class="material-icons" style="margin: 0 16px; color: var(--text-secondary);">arrow_forward</span>
+                        <select id="currTo" class="currency-select">
+                            <option value="INR">INR</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary w-full" onclick="convertCurrency()">Convert</button>
+                
+                <div id="currencyResult" class="calculator-result" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- ATM Finder Screen -->
+        <div id="atmScreen" class="container" style="display: none;">
+            <button class="btn btn-secondary mb-3" onclick="showScreen('homeScreen')">
+                <span class="material-icons">arrow_back</span> Back
+            </button>
+            
+            <div class="card calculator-container">
+                <h2 class="text-center mb-3">ATM Finder</h2>
+                
+                <div class="calculator-inputs">
+                    <input type="text" id="atmLocation" class="input-field" placeholder="Enter Location/PIN Code">
+                </div>
+                
+                <div class="atm-actions">
+                    <button class="btn btn-primary" onclick="findATMs()">Find ATMs</button>
+                    <button class="btn btn-secondary" onclick="openMap()">Open Map</button>
+                </div>
+                
+                <div id="atmResult" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- Credit Score Screen -->
+        <div id="creditScreen" class="container" style="display: none;">
+            <button class="btn btn-secondary mb-3" onclick="showScreen('homeScreen')">
+                <span class="material-icons">arrow_back</span> Back
+            </button>
+            
+            <div class="card">
+                <h2 class="text-center mb-3">Credit Score Information</h2>
+                
+                <div class="credit-ranges">
+                    <div class="credit-range credit-poor">
+                        <span>300-579</span>
+                        <span>Poor</span>
+                    </div>
+                    <div class="credit-range credit-fair">
+                        <span>580-669</span>
+                        <span>Fair</span>
+                    </div>
+                    <div class="credit-range credit-good">
+                        <span>670-739</span>
+                        <span>Good</span>
+                    </div>
+                    <div class="credit-range credit-very-good">
+                        <span>740-799</span>
+                        <span>Very Good</span>
+                    </div>
+                    <div class="credit-range credit-excellent">
+                        <span>800-850</span>
+                        <span>Excellent</span>
+                    </div>
+                </div>
+                
+                <div class="card mt-3">
+                    <h3 class="mb-2">Tips to Improve Credit Score:</h3>
+                    <ul style="padding-left: 20px; line-height: 1.8;">
+                        <li>Pay all bills on time (35% impact)</li>
+                        <li>Keep credit utilization below 30% (30% impact)</li>
+                        <li>Don't close old credit accounts (15% impact)</li>
+                        <li>Monitor your credit report regularly</li>
+                        <li>Limit new credit inquiries (10% impact)</li>
+                        <li>Maintain a mix of credit types (10% impact)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTheme = 'dark';
+
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin' && password === '123') {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainApp').style.display = 'block';
+                showScreen('homeScreen');
+            } else {
+                alert('Invalid credentials! Use admin/123');
+            }
+        }
+
+        function logout() {
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function showScreen(screenId) {
+            const screens = ['homeScreen', 'emiScreen', 'gstScreen', 'currencyScreen', 'atmScreen', 'creditScreen'];
+            screens.forEach(screen => {
+                document.getElementById(screen).style.display = 'none';
+            });
+            document.getElementById(screenId).style.display = 'block';
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            if (currentTheme === 'dark') {
+                body.className = 'light-theme';
+                currentTheme = 'light';
+            } else {
+                body.className = 'dark-theme';
+                currentTheme = 'dark';
+            }
+        }
+
+        function calculateEMI() {
+            const principal = parseFloat(document.getElementById('emiPrincipal').value);
+            const rate = parseFloat(document.getElementById('emiRate').value) / 100 / 12;
+            const tenure = parseInt(document.getElementById('emiTenure').value);
+            
+            if (!principal || !rate || !tenure) {
+                alert('Please enter all values');
+                return;
+            }
+            
+            const emi = principal * rate * Math.pow(1 + rate, tenure) / (Math.pow(1 + rate, tenure) - 1);
+            const totalAmount = emi * tenure;
+            const interest = totalAmount - principal;
+            
+            document.getElementById('emiResult').innerHTML = `
+                <div class="result-highlight">Monthly EMI: ₹${emi.toFixed(2)}</div>
+                <div>Principal: ₹${principal.toFixed(2)}</div>
+                <div>Total Amount: ₹${totalAmount.toFixed(2)}</div>
+                <div>Total Interest: ₹${interest.toFixed(2)}</div>
+                <div>Interest Percentage: ${((interest/principal)*100).toFixed(1)}%</div>
+            `;
+            document.getElementById('emiResult').style.display = 'block';
+        }
+
+        function addGST() {
+            const amount = parseFloat(document.getElementById('gstAmount').value);
+            const gstRate = parseFloat(document.getElementById('gstRate').value);
+            
+            if (!amount || !gstRate) {
+                alert('Please enter all values');
+                return;
+            }
+            
+            const gstAmount = amount * gstRate / 100;
+            const totalAmount = amount + gstAmount;
+            
+            document.getElementById('gstResult').innerHTML = `
+                <div class="result-highlight">Total Amount (Inc. GST): ₹${totalAmount.toFixed(2)}</div>
+                <div>Base Amount: ₹${amount.toFixed(2)}</div>
+                <div>GST Rate: ${gstRate}%</div>
+                <div>GST Amount: ₹${gstAmount.toFixed(2)}</div>
+                <div>CGST: ₹${(gstAmount/2).toFixed(2)}</div>
+                <div>SGST: ₹${(gstAmount/2).toFixed(2)}</div>
+            `;
+            document.getElementById('gstResult').style.display = 'block';
+        }
+
+        function removeGST() {
+            const totalAmount = parseFloat(document.getElementById('gstAmount').value);
+            const gstRate = parseFloat(document.getElementById('gstRate').value);
+            
+            if (!totalAmount || !gstRate) {
+                alert('Please enter all values');
+                return;
+            }
+            
+            const baseAmount = totalAmount / (1 + gstRate/100);
+            const gstAmount = totalAmount - baseAmount;
+            
+            document.getElementById('gstResult').innerHTML = `
+                <div class="result-highlight">Base Amount: ₹${baseAmount.toFixed(2)}</div>
+                <div>Total Amount (Inc. GST): ₹${totalAmount.toFixed(2)}</div>
+                <div>GST Rate: ${gstRate}%</div>
+                <div>GST Amount: ₹${gstAmount.toFixed(2)}</div>
+                <div>CGST: ₹${(gstAmount/2).toFixed(2)}</div>
+                <div>SGST: ₹${(gstAmount/2).toFixed(2)}</div>
+            `;
+            document.getElementById('gstResult').style.display = 'block';
+        }
+
+        function convertCurrency() {
+            const amount = parseFloat(document.getElementById('currAmount').value);
+            const fromCurr = document.getElementById('currFrom').value;
+            const toCurr = document.getElementById('currTo').value;
+            
+            if (!amount) {
+                alert('Please enter amount');
+                return;
+            }
+            
+            const rates = {
+                'USD': {'INR': 83.0, 'EUR': 0.85, 'GBP': 0.73},
+                'INR': {'USD': 0.012, 'EUR': 0.010, 'GBP': 0.009},
+                'EUR': {'USD': 1.18, 'INR': 98.0, 'GBP': 0.86},
+                'GBP': {'USD': 1.37, 'INR': 114.0, 'EUR': 1.16}
+            };
+            
+            let converted;
+            if (fromCurr === toCurr) {
+                converted = amount;
+            } else if (rates[fromCurr] && rates[fromCurr][toCurr]) {
+                converted = amount * rates[fromCurr][toCurr];
+            } else {
+                alert('Currency pair not supported');
+                return;
+            }
+            
+            document.getElementById('currencyResult').innerHTML = `
+                <div class="result-highlight">${amount.toFixed(2)} ${fromCurr} = ${converted.toFixed(2)} ${toCurr}</div>
+                <div>Exchange Rate: 1 ${fromCurr} = ${rates[fromCurr] ? rates[fromCurr][toCurr] || 1 : 1} ${toCurr}</div>
+                <div><small>Note: Rates are indicative</small></div>
+            `;
+            document.getElementById('currencyResult').style.display = 'block';
+        }
+
+        function findATMs() {
+            const location = document.getElementById('atmLocation').value;
+            if (!location) {
+                alert('Please enter location');
+                return;
+            }
+            
+            const atms = [
+                'State Bank of India ATM - 0.2 km',
+                'HDFC Bank ATM - 0.5 km',
+                'ICICI Bank ATM - 0.8 km',
+                'Axis Bank ATM - 1.2 km',
+                'Punjab National Bank ATM - 1.5 km',
+                'Bank of Baroda ATM - 1.8 km'
+            ];
+            
+            let atmList = `<div class="atm-list"><h3>ATMs near ${location}:</h3>`;
+            atms.forEach(atm => {
+                atmList += `<div class="atm-item">${atm}</div>`;
+            });
+            atmList += '</div>';
+            
+            document.getElementById('atmResult').innerHTML = atmList;
+            document.getElementById('atmResult').style.display = 'block';
+        }
+
+        function openMap() {
+            const location = document.getElementById('atmLocation').value;
+            if (!location) {
+                alert('Please enter location first');
+                return;
+            }
+            
+            const mapUrl = `https://www.google.com/maps/search/atm+near+${location.replace(' ', '+')}`;
+            window.open(mapUrl, '_blank');
+        }
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auto-focus on username field
+            document.getElementById('username').focus();
+            
+            // Enter key support for login
+            document.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && document.getElementById('loginScreen').style.display !== 'none') {
+                    login();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
